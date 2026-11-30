@@ -11,9 +11,9 @@ const onlyOpenCheckbox= document.getElementById('onlyOpenCheckbox')
 const MCList = document.getElementById('MCList')
 
 function renderMC() {
-    MCList.innerHTML = ''
+    MCList.innerHTML = ''  
 
-    workshors.forEach((workshors) => {
+    workshors.filter().forEach((workshors) => {
         const item = document.createElement('li')
         const id = document.createElement('span')
         id.textContent = workshors.id
@@ -32,5 +32,5 @@ function renderMC() {
 
         item.append(id, title, category, places, description)
         MCList.append(item)
-    })}
+    })};
 renderMC();
