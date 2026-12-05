@@ -10,10 +10,14 @@ const categorySelect = document.getElementById('categorySelect')
 const onlyOpenCheckbox= document.getElementById('onlyOpenCheckbox')
 const MCList = document.getElementById('MCList')
 
-function renderMC() {
-    MCList.innerHTML = ''  
+onlyOpenCheckbox.addEventListener("change", () =>{
+    renderMC()
+})
 
-    workshors.filter().forEach((workshors) => {
+function renderMC() {
+    MCList.innerHTML = '';
+
+    workshors.forEach((workshors) => {
         const item = document.createElement('li')
         const id = document.createElement('span')
         id.textContent = workshors.id
@@ -30,7 +34,15 @@ function renderMC() {
         const description = document.createElement('span')
         description.textContent = workshors.description
 
+        if (onlyOpenCheckbox.checked) {
+            if (workshors.places != 0) {
+                MCList.append(item)
+            }  
+        } else {
+                MCList.append(item)
+        }
+
         item.append(id, title, category, places, description)
-        MCList.append(item)
+        
     })};
 renderMC();
