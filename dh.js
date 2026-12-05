@@ -22,11 +22,22 @@ function renderMC() {
     MCList.innerHTML = '';
 
 
-    const workshorsFilt = workshors.filter((product) => {
+    let workshorsFilt = workshors.filter((product) => {
         if (!categorySelect.value) {
             return true
-        } else {
+        } else if (categorySelect) {
             return product.category === categorySelect.value
+        }
+        
+    })
+
+    workshorsFilt = workshorsFilt.filter((product) => {
+        if (onlyOpenCheckbox.checked) {
+            if (product.places > 0) {
+                return product.places > 0
+            }
+        } else {
+            return true
         }
     })
 
